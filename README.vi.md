@@ -37,6 +37,7 @@ Từ mục sau trở đi là nguyên văn dự án gốc. Đây là những ch�
 | **Nhân vật trang trí không bị dọn.** Luật xoá phiên chết 10 phút trước đây dọn luôn cả nhân vật trang trí. | `server/index.mjs` |
 | **Phiên Claude thật chỉ nói bằng chữ của chính nó** trong chat nhóm — không gán lời tự sinh cho nó. | `server/index.mjs`, `src/shared/chat-engine.js` |
 | **Chat kiểm ngữ cảnh trước khi đóng editor**, và mở mạch mới khi mạch cũ đã cũ. | `server/index.mjs` |
+| **Văn phòng giữ nguyên tốc độ khung hình khi cửa sổ mất tiêu điểm.** Bản gốc hạ xuống 8 fps mỗi khi cửa sổ khác đang được chọn; trên hai màn hình, gõ ở màn bên này thì văn phòng bên kia trông như bị treo. Tab ẩn hay cửa sổ bị che vẫn do trình duyệt tự dừng. | `src/office/core/loop.js`, `docs/ARCHITECTURE.md` |
 | Mũi tên thu gọn bảng nhạc chuyển sang SVG, vì ký tự tam giác quá nhỏ, không ai nhận ra bấm được. | `src/components/office/NhacNen.tsx` |
 
 ## Cài
