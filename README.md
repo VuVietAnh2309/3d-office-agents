@@ -44,6 +44,7 @@ Everything below this section is the upstream project, unchanged. These are the 
 | **Decoration characters survive the sweep.** The rule that clears a session dead for 10 minutes used to take the decorative characters with it. | `server/index.mjs` |
 | **A real Claude session only speaks its own words** in the group chat — no generated line is put in its mouth. | `server/index.mjs`, `src/shared/chat-engine.js` |
 | **Chat checks the context before closing the editor**, and opens a new thread when the old one has gone stale. | `server/index.mjs` |
+| **The office keeps its frame rate when the window loses focus.** Upstream drops to 8 fps whenever another window has focus; on two screens that left the office stuttering in plain view while you typed on the other one. A hidden tab or a covered window is still paused by the browser. | `src/office/core/loop.js`, `docs/ARCHITECTURE.md` |
 | The music panel's collapse arrow is an SVG, not a text triangle — the character was too small for anyone to read as a button. | `src/components/office/NhacNen.tsx` |
 
 ## Quick start
