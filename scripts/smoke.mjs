@@ -29,7 +29,10 @@ try {
   const ev = await fetch(`${base}/event`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hook_event_name: 'SessionStart', session_id: 'smoke', cwd: ROOT }) });
   assert.equal(ev.status, 200);
   step('hooks accepted');
-  const sys = await (await fetch(`${base}/api/sys`)).json();
+  // the first Windows reading (PowerShell + CIM) can stall on a cold CI runner: fail in 90 s with a clear message, once
+  // retried, instead of hanging on fetch's own 5-minute timeout
+  const getSys = () => fetch(`${base}/api/sys`, { signal: AbortSignal.timeout(90_000) }).then((r) => r.json());
+  const sys = await getSys().catch(() => getSys()).catch((e) => { throw new Error(`/api/sys did not answer in 90 s (twice): ${e.message}`); });
   assert.ok(sys.mem.total > 0 && sys.mem.used > 0 && sys.mem.used <= sys.mem.total, 'memory');
   assert.ok(sys.disk.total > 0, 'disk');
   assert.ok(sys.cpu.cores > 0, 'cores');

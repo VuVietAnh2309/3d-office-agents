@@ -64,8 +64,11 @@ Things to know before changing the 3D:
   give the material `polygonOffset`.
 * **First-person collisions** come from the bounding boxes of meshes at start (`interact/first-person.js`). A merged
   mesh spread across the floor must be `userData.noCollide` and give its footprints instead (`floorBlocks`).
-* **Frame budget**: 60 fps while something moves or you interact, 40 when calm, the same whether the window has focus or not (a hidden tab or a covered window is paused by the browser), 5 without a GPU
-  (`core/loop.js`); on Retina screens the resolution steps down when frames come late.
+* **Frame budget** (`frameGap` in `core/loop.js`): 60 fps while you interact (camera, pointer, keys, first person),
+  30 while something moves on its own (people walking, a rocket, a replay, a clip being recorded), 20 when calm; a
+  phone gets 20 and 12. The same whether the window has focus or not (a hidden tab or a covered window is paused by
+  the browser); 2 under a full-screen sheet, 5 without a GPU.
+  On Retina screens the resolution steps down when frames come late.
 
 ## Languages (`src/i18n/`)
 
